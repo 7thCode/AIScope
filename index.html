@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世論動向可視化 - Public Opinion Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header class="header">
+      <h1>🌐 世論動向可視化</h1>
+      <p>Grok AIを使用した感情分析とトレンド可視化</p>
+    </header>
+
+    <!-- タブ切り替え -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="text">📝 テキスト分析</button>
+      <button class="tab-btn" data-tab="search">🔍 Web検索</button>
+    </div>
+
+    <!-- テキスト入力セクション -->
+    <div class="tab-content active" id="textTab">
+      <div class="main-grid">
+        <div class="card text-input-section">
+          <h2 class="card-title">テキスト入力</h2>
+          <textarea id="textInput"
+            placeholder="分析したいテキストを入力してください（ニュース記事、SNS投稿、コメントなど）&#10;&#10;例：&#10;「新しい政策が発表されました。多くの市民が歓迎していますが、一部では懸念の声も上がっています。」"></textarea>
+          <div class="button-group">
+            <button class="btn-primary" id="analyzeBtn">
+              <span id="analyzeBtnText">分析開始</span>
+              <span id="analyzeBtnLoading" style="display: none;">
+                <span class="loading"></span> 分析中...
+              </span>
+            </button>
+            <button class="btn-secondary" id="clearBtn">クリア</button>
+            <button class="btn-secondary" id="settingsBtn">⚙️ 設定</button>
+          </div>
+          <div class="error-message" id="errorMessage"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web検索セクション -->
+    <div class="tab-content" id="searchTab">
+      <div class="main-grid">
+        <div class="card search-input-section">
+          <h2 class="card-title">Web検索</h2>
+          <input type="text" id="searchInput" class="search-input" placeholder="検索キーワードを入力してください（例: 日本の経済政策、AI技術の動向）" />
+          <div class="button-group">
+            <button class="btn-primary" id="searchBtn">
+              <span id="searchBtnText">🔍 検索</span>
+              <span id="searchBtnLoading" style="display: none;">
+                <span class="loading"></span> 検索中...
+              </span>
+            </button>
+            <button class="btn-primary" id="analyzeSearchBtn" style="display: none;">
+              <span id="analyzeSearchBtnText">📊 検索結果を分析</span>
+              <span id="analyzeSearchBtnLoading" style="display: none;">
+                <span class="loading"></span> 分析中...
+              </span>
+            </button>
+            <button class="btn-secondary" id="clearSearchBtn">クリア</button>
+            <button class="btn-secondary" id="settingsBtn2">⚙️ 設定</button>
+          </div>
+          <div class="error-message" id="searchErrorMessage"></div>
+        </div>
+      </div>
+
+      <!-- 検索結果表示 -->
+      <div class="main-grid" id="searchResultsSection" style="display: none;">
+        <div class="card">
+          <h2 class="card-title">検索結果</h2>
+          <div id="searchResultsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分析結果セクション -->
+    <div class="main-grid">
+      <!-- 感情分析結果 -->
+      <div class="card">
+        <h2 class="card-title">感情分析</h2>
+        <div id="sentimentResults">
+          <div class="empty-state">
+            <div class="empty-state-icon">📊</div>
+            <div class="empty-state-text">テキストを分析すると、感情スコアがここに表示されます</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- トピック・キーワード -->
+      <div class="card">
+        <h2 class="card-title">トピック & キーワード</h2>
+        <div id="topicsResults">
+          <div class="empty-state">
+            <div class="empty-state-icon">🏷️</div>
+            <div class="empty-state-text">抽出されたトピックとキーワードがここに表示されます</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- サマリーと時系列グラフ -->
+    <div class="main-grid">
+      <!-- サマリー -->
+      <div class="card">
+        <h2 class="card-title">要約</h2>
+        <div id="summaryResults">
+          <div class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <div class="empty-state-text">テキストの要約がここに表示されます</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 時系列グラフ -->
+      <div class="card">
+        <h2 class="card-title">感情推移</h2>
+        <div class="chart-container">
+          <canvas id="sentimentChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分析履歴 -->
+    <div class="card">
+      <h2 class="card-title">分析履歴</h2>
+      <div class="history-list" id="historyList">
+        <div class="empty-state">
+          <div class="empty-state-icon">📜</div>
+          <div class="empty-state-text">分析履歴がここに表示されます</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 設定モーダル -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h2>⚙️ 設定</h2>
+      <div class="form-group">
+        <label for="apiKeyInput">Grok API キー</label>
+        <input type="password" id="apiKeyInput" placeholder="xai-xxxxxxxxxxxxxxxxxxxxxxxx">
+        <small style="color: var(--text-secondary); display: block; margin-top: 0.25rem;">
+          テキスト分析に使用されます
+        </small>
+      </div>
+      <div class="form-group" style="margin-top: var(--spacing-lg);">
+        <label for="searchApiKeyInput">Brave Search API キー</label>
+        <input type="password" id="searchApiKeyInput" placeholder="BSA-xxxxxxxxxxxxxxxxxxxxxxxx">
+        <small style="color: var(--text-secondary); display: block; margin-top: 0.25rem;">
+          Web検索に使用されます（<a href="https://brave.com/search/api/" target="_blank"
+            style="color: var(--accent-color);">取得はこちら</a>）
+        </small>
+      </div>
+      <div class="button-group">
+        <button class="btn-primary" id="saveSettingsBtn">保存</button>
+        <button class="btn-secondary" id="cancelSettingsBtn">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="renderer.js"></script>
+</body>
+
+</html>
