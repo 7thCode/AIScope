@@ -67,13 +67,13 @@ searchBtn.addEventListener('click', performSearch);
 analyzeSearchBtn.addEventListener('click', analyzeSearch);
 clearSearchBtn.addEventListener('click', clearSearch);
 
-// Enterキーで検索
-searchInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-        e.preventDefault();
-        performSearch();
-    }
-});
+// Enterキーでの検索は無効化（明示的にボタンクリックのみ）
+// searchInput.addEventListener('keydown', (e) => {
+//     if (e.key === 'Enter') {
+//         e.preventDefault();
+//         performSearch();
+//     }
+// });
 
 // Enterキーでの分析は無効化（改行のみ）
 // textInput.addEventListener('keydown', (e) => {

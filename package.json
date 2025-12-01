@@ -6,6 +6,10 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron . --enable-logging",
+    "dev:debug": "electron . --enable-logging --inspect=5858",
+    "dev:inspect": "electron --inspect=5858 .",
+    "clean": "rm -rf dist/ out/ build/*.dmg build/*.exe build/*.AppImage build/*.deb",
+    "pack": "electron-builder --dir",
     "build": "electron-builder",
     "build:mac": "electron-builder --mac",
     "build:win": "electron-builder --win",
