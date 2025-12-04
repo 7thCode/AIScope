@@ -40,6 +40,56 @@
                 "reveal": "always",
                 "panel": "new"
             }
+        },
+        {
+            "label": "Pack App (No Installer)",
+            "type": "shell",
+            "command": "npm run pack",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Build for Mac",
+            "type": "shell",
+            "command": "npm run build:mac",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Build for Windows",
+            "type": "shell",
+            "command": "npm run build:win",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Build for Linux",
+            "type": "shell",
+            "command": "npm run build:linux",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Build for All Platforms",
+            "type": "shell",
+            "command": "npm run build:all",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
         }
     ]
 }
